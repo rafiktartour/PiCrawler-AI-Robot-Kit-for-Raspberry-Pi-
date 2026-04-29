@@ -1,132 +1,187 @@
-# PiCrawler AI — repository layout
+# PiCrawler AI Robot Kit
 
-This repository is split so **installation stays outside the application code folder**.
+## Description
+- AI-powered quadruped robot
+- Built on SunFounder PiCrawler
+- Enhanced and programmed by Rafik Tartour
+- Combines voice control, vision, web interaction, and autonomous behaviors
+- Powered by Anthropic Claude
 
-| Location | Purpose |
-|----------|---------|
-| **`gpt_examples/`** | Python app: `gpt_spider.py`, `requirements.txt`, demos, helpers. **You run the robot from here** (`cd gpt_examples` then `sudo python3 gpt_spider.py`). |
-| **`installation/`** | **Not** imported by Python. Contains the one-shot Pi installer and SFTP copy notes. |
-| **`picrawler/`** | Vendored or local Picrawler package (if present in your tree). |
-| **`examples/`** | Other examples (e.g. calibration), if present. |
+## What It Can Do
 
----
+### AI Conversation
+- Natural voice interaction
+- Context-aware responses
+- Interruptible speech (barge-in)
 
-## Quick start on the Raspberry Pi
+### Vision System
+- Scene understanding
+- Image-based Q&A
+- Color detection
+- Object tracking
+- Live MJPEG streaming
 
-1. Copy the **entire repo** to the Pi with **SFTP** (FileZilla, WinSCP, or `scp`). See **`installation/COPY_TO_PI.txt`** for step-by-step screen flow.
+### Voice Interface
+- Speech-to-text (microphone)
+- Text-to-speech (Edge-TTS / gTTS)
+- Command recognition
 
-2. On the Pi, from the **repository root** (the folder that contains both `installation/` and `gpt_examples/`):
+### Movement & Actions
+- Walk forward / backward
+- Turn left / right
+- Sit / stand / wave
+- Push-ups and gestures
+- Adjustable speed control
 
-   ```bash
-   chmod +x installation/install_picrawler_ai.sh
-   ./installation/install_picrawler_ai.sh
-   ```
+### Autonomous Behavior
+- Obstacle avoidance (ultrasonic)
+- Follow mode (camera tracking)
+- Background threads for continuous behavior
 
-   That installs system packages and `pip` dependencies for the code in **`gpt_examples/`** by default.
+### Web Control
+- Browser-based interface
+- Remote commands
+- Camera streaming access
 
-3. Install SunFounder’s Picrawler / Vilib / Robot HAT stack **first** if you have not already:  
-   [PiCrawler — download and run code](https://docs.sunfounder.com/projects/pi-crawler/en/latest/python/python_start/download_and_run_code.html#install-all-the-modules)
+### Entertainment
+- Dance with music (BPM sync)
+- Sound effects
+- Interactive mini-games
 
-4. Set **`ANTHROPIC_API_KEY`**, then run the app from **`gpt_examples/`**:
+### Live Knowledge
+- Web search (DuckDuckGo / Google CSE)
+- Real-time answers
 
-   ```bash
-   cd gpt_examples
-   export ANTHROPIC_API_KEY="sk-ant-..."
-   sudo python3 gpt_spider.py
-   ```
+## Repository Layout
 
----
+### gpt_examples/
+- Main application folder
+- gpt_spider.py (entry point)
+- requirements.txt
+- Helpers and demos
+- Run the robot from here
 
-## Documentation for the code
+### installation/
+- Installer script
+- SFTP copy instructions
+- Not used by Python runtime
 
-Module table, architecture, API keys, and demos are in **`[gpt_examples/README.md](gpt_examples/README.md)`**.
+### picrawler/
+- Local or vendored PiCrawler package (optional)
 
----
+### examples/
+- Additional demos or calibration tools
 
-## Upload this project to GitHub (Windows / Pi / any PC)
+## Quick Start (Raspberry Pi)
 
-Do this **once** to create the repo online, then **once per machine** to connect and push. Replace `YOUR_USER` and `YOUR_REPO` with your GitHub username and the new repository name.
+### Copy to Pi
+- Use SFTP (FileZilla / WinSCP) or scp
+- Follow installation/COPY_TO_PI.txt
 
-### 1. Create an empty repository on GitHub
-
-1. Open [https://github.com/new](https://github.com/new).
-2. **Repository name:** e.g. `picrawler-ai-kit`.
-3. Choose **Public** or **Private**.
-4. Leave **Add a README** unchecked (you already have files locally).
-5. Click **Create repository**. Leave the page open — it shows the remote URL you will use.
-
-### 2. Secrets (important)
-
-`gpt_examples/keys.py` is in **`.gitignore`** — do **not** remove that. Never commit real API keys. Use **`gpt_examples/keys.example.py`** as a template for others.
-
-### 3. Open a terminal in the repository root
-
-On Windows, use **PowerShell** or **Git Bash** inside the folder that contains **`gpt_examples/`** and **`installation/`** (your project root), for example:
-
-```powershell
-cd "d:\Project\robot backup and tools\new code we will see"
+### Run Installer
+```bash
+chmod +x installation/install_picrawler_ai.sh
+./installation/install_picrawler_ai.sh
 ```
 
-### 4. Initialize Git and make the first commit
+### Install Base Stack
+- PiCrawler
+- Vilib
+- Robot HAT
 
+### Set API Key
 ```bash
-git init
-git add .
-git status
-git commit -m "Initial commit: PiCrawler AI kit"
+export ANTHROPIC_API_KEY="sk-ant-..."
 ```
 
-If `git` is not installed: [Git for Windows](https://git-scm.com/download/win).
-
-### 5. Set the default branch and add GitHub as `origin`
-
+### Run Application
 ```bash
-git branch -M main
-git remote add origin https://github.com/YOUR_USER/YOUR_REPO.git
+cd gpt_examples
+sudo python3 gpt_spider.py
 ```
 
-If the remote already exists from a previous try:
+## Run Modes
 
+### Voice Mode (default)
+- Uses microphone
+
+### Keyboard Mode
 ```bash
-git remote remove origin
-git remote add origin https://github.com/YOUR_USER/YOUR_REPO.git
+sudo python3 gpt_spider.py --keyboard
 ```
 
-### 6. Push to GitHub
-
+### No Vision Mode
 ```bash
-git push -u origin main
+sudo python3 gpt_spider.py --keyboard --no-img
 ```
 
-- **HTTPS:** GitHub will ask for a password — use a **[Personal Access Token](https://github.com/settings/tokens)** (classic), not your GitHub account password.
-- **SSH (optional):** add an SSH key in GitHub settings, then use  
-  `git remote add origin git@github.com:YOUR_USER/YOUR_REPO.git`  
-  and `git push -u origin main`.
+## Architecture
 
-### 7. Later: push updates after you change files
+- Hardware Layer
+  - PiCrawler robot
+  - Robot HAT
+  - Camera (Vilib)
+
+- Software Core
+  - gpt_spider.py (main controller)
+  - ClaudeHelper (AI interface)
+
+- Systems
+  - Speech (STT + TTS)
+  - Vision capture
+  - Behavior modes (avoid / follow)
+
+- Control Interfaces
+  - Voice
+  - Web server
+  - Keyboard input
+
+## Demos
 
 ```bash
-cd "d:\Project\robot backup and tools\new code we will see"
-git add -A
-git status
-git commit -m "Short description of what you changed."
-git push
+sudo python3 move.py
+sudo python3 twist.py
+sudo python3 bull_fight.py
+sudo python3 treasure_hunt.py
+sudo python3 color_name_live.py
+sudo python3 vision_see_tell.py
 ```
 
----
-
-## Installer options
-
-From repo root on the Pi:
+## Installer Options
 
 ```bash
-# Default: install deps for ./gpt_examples
+# Default
 ./installation/install_picrawler_ai.sh
 
-# Explicit app folder (must contain requirements.txt)
+# Custom path
 ./installation/install_picrawler_ai.sh /home/pi/picrawler/gpt_examples
 
-# Use a venv inside the app folder instead of system pip
+# Virtual environment
 ./installation/install_picrawler_ai.sh venv
 ./installation/install_picrawler_ai.sh venv /home/pi/picrawler/gpt_examples
 ```
+
+## API Key Setup
+
+```bash
+export ANTHROPIC_API_KEY="your_key_here"
+```
+
+- Stored in environment variables
+- keys.py is ignored by git
+- Never commit real API keys
+
+## Notes
+
+- May require sudo (audio / GPIO access)
+- Designed for Raspberry Pi OS
+- Requires microphone and speaker
+- Camera required for vision features
+
+## Summary
+
+- AI voice assistant
+- Vision-enabled robot
+- Autonomous navigation system
+- Web-controlled device
+- Interactive AI companion
