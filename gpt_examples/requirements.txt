@@ -1,0 +1,21 @@
+anthropic>=0.40.0
+duckduckgo-search>=6.0.0
+# Web lookup also works with stdlib only (instant API fallback). Prefer: pip install ddgs
+gTTS>=2.5.0
+edge-tts>=6.1.0
+SpeechRecognition>=3.10.0
+sox>=1.4.0
+# Raspberry Pi / Debian system packages (apt, not pip):
+#   sudo apt install -y flac ffmpeg
+#   flac = required by SpeechRecognition for Google STT
+#   ffmpeg = used for gTTS MP3 -> WAV in openai_helper
+#
+# Speed (optional env): CLAUDE_MAX_TOKENS=800 CLAUDE_MAX_HISTORY=10 CLAUDE_API_TIMEOUT=60
+#   VOICE_PAUSE=0.5 VOICE_AMBIENT_SEC=0.2 VISION_CONFIRM_TTS=0 TTS_EDGE_RATE=+20%
+#   TTS_BARGE_IN=1 (default): say stop/quiet/halt during speech to cut TTS immediately; TTS_BARGE_IN=0 to disable
+#   KAMOUN_AUTO_STAND_BEFORE_LISTEN=1 to stand before every mic listen (old); default 0 keeps sit/stand until next pose
+#   ANTHROPIC_API_KEY from environment (see keys.example.py). KAMOUN_DEBUG=1 for tracebacks. KAMOUN_SKIP_PINCTRL=1 on non-Pi.
+#   VOICE_STT_LANG=en-US (English-only, faster, better names) or auto; VOICE_AMBIENT_SEC / VOICE_RECAL_EVERY / VOICE_PHRASE_MAX_SEC
+#   KAMOUN_STT_PHRASE_FIXES="bad phrase=>Rafik Tartour;other=>text"  (appends to built-in homophone fixes for web + model)
+#   KAMOUN_PUSHUP_SPEED=92  KAMOUN_PUSHUP_GAP_SEC=0.09  KAMOUN_PUSHUP_REPS=3  (faster, clearer down-then-up push-ups on Picrawler)
+#   KAMOUN_STOP_BG_ON_CHAT=1 to stop follow/avoid on every LLM turn (old). Default 0: say "stop" to end, chat won't kill follow/avoid

@@ -1,0 +1,68 @@
+================================================================================
+Copy this project TO your Raspberry Pi — SFTP / FTP
+================================================================================
+
+This repo has TWO parts:
+
+  installation/     ← scripts & this file (NOT required at runtime)
+  gpt_examples/     ← Python app: gpt_spider.py, requirements.txt, etc.
+
+You can SFTP the **whole repo** to the Pi (keeps layout), or upload **only
+gpt_examples/** if you install dependencies manually. Easiest: copy **everything**
+so paths match and you can run ../installation/install_picrawler_ai.sh from the
+repo root on the Pi.
+
+
+--------------------------------------------------------------------------------
+Suggested path on the Pi
+--------------------------------------------------------------------------------
+
+  /home/pi/picrawler/<your-repo-name>/
+    installation/
+    gpt_examples/
+    ...
+
+Then:
+
+  cd /home/pi/picrawler/<your-repo-name>
+  chmod +x installation/install_picrawler_ai.sh
+  ./installation/install_picrawler_ai.sh
+
+The installer defaults to the sibling folder gpt_examples/ (next to installation/).
+
+If you copied **only** gpt_examples to e.g. /home/pi/picrawler/gpt_examples and
+also copied the installation/ folder elsewhere, run:
+
+  /path/to/installation/install_picrawler_ai.sh /home/pi/picrawler/gpt_examples
+
+
+--------------------------------------------------------------------------------
+Optional env on the Pi
+--------------------------------------------------------------------------------
+
+  export KAMOUN_GPT_EXAMPLES=/home/pi/picrawler/<your-repo-name>/gpt_examples
+
+
+--------------------------------------------------------------------------------
+RECOMMENDED: SFTP (SSH, port 22)
+--------------------------------------------------------------------------------
+
+1) Enable SSH on the Pi (Raspberry Pi Configuration → Interfaces → SSH).
+
+2) Find IP: hostname -I
+
+3) FileZilla → Site Manager → Protocol: SFTP → Host: <IP> Port: 22 → User pi
+   → Connect → drag this whole project folder into e.g. /home/pi/picrawler/
+
+4) On the Pi, run install_picrawler_ai.sh as above.
+
+
+--------------------------------------------------------------------------------
+Plain FTP (port 21)
+--------------------------------------------------------------------------------
+
+Not enabled by default. Prefer SFTP. See previous COPY_TO_PI notes or install vsftpd
+if you must use FTP.
+
+
+================================================================================
